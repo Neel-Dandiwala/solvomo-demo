@@ -1,0 +1,18 @@
+# Render Blueprint for the Solvomo demo (static Nuxt site).
+# Docs: https://render.com/docs/blueprint-spec
+services:
+  - type: web
+    name: solvomo-demo
+    runtime: static
+    buildCommand: npm install && npm run generate
+    staticPublishPath: .output/public
+    # Long-cache the hashed Nuxt assets; HTML stays revalidated by default.
+    headers:
+      - path: /_nuxt/*
+        name: Cache-Control
+        value: public, max-age=31536000, immutable
+    # Client-routed paths that aren't prerendered fall back to the app shell.
+    routes:
+      - type: rewrite
+        source: /app/*
+        destination: /200.html
